@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+:root {
+  /* Core Brand Tokens */
+  --hirely-primary: #2563eb;
+  --hirely-primary-hover: #1d4ed8;
+  --hirely-primary-soft: #eff6ff;
+  --hirely-primary-border: #bfdbfe;
+
+  --hirely-accent: #16b88a;
+  --hirely-accent-hover: #119972;
+  --hirely-accent-soft: #ecfdf5;
+  --hirely-accent-border: #a7f3d0;
+
+  /* Neutrals & Surfaces */
+  --hirely-bg: #f3f5f7;
+  --hirely-surface: #ffffff;
+  --hirely-surface-subtle: #f8fafc;
+  --hirely-ink: #172033;
+  --hirely-ink-secondary: #475569;
+  --hirely-ink-muted: #64748b;
+
+  /* Borders */
+  --hirely-border: #e2e8f0;
+  --hirely-border-strong: #cbd5e1;
+
+  /* Semantic Status */
+  --hirely-warning: #f59e0b;
+  --hirely-warning-soft: #fffbeb;
+  --hirely-danger: #ef4444;
+  --hirely-danger-soft: #fef2f2;
+
+  /* Elevation */
+  --shadow-card: 0 1px 2px rgba(23, 32, 51, 0.04), 0 4px 16px rgba(23, 32, 51, 0.04);
+  --shadow-elevated: 0 8px 30px rgba(23, 32, 51, 0.08), 0 2px 6px rgba(23, 32, 51, 0.04);
+  --shadow-primary: 0 8px 20px -4px rgba(37, 99, 235, 0.35);
+}
+
+@theme inline {
+  --color-brand: var(--hirely-primary);
+  --color-brand-hover: var(--hirely-primary-hover);
+  --color-brand-soft: var(--hirely-primary-soft);
+  --color-brand-border: var(--hirely-primary-border);
+
+  --color-accent: var(--hirely-accent);
+  --color-accent-hover: var(--hirely-accent-hover);
+  --color-accent-soft: var(--hirely-accent-soft);
+  --color-accent-border: var(--hirely-accent-border);
+
+  --color-canvas: var(--hirely-bg);
+  --color-surface: var(--hirely-surface);
+  --color-surface-subtle: var(--hirely-surface-subtle);
+  --color-ink: var(--hirely-ink);
+  --color-ink-secondary: var(--hirely-ink-secondary);
+  --color-ink-muted: var(--hirely-ink-muted);
+
+  --color-line: var(--hirely-border);
+  --color-line-strong: var(--hirely-border-strong);
+
+  --color-warning: var(--hirely-warning);
+  --color-warning-soft: var(--hirely-warning-soft);
+  --color-danger: var(--hirely-danger);
+  --color-danger-soft: var(--hirely-danger-soft);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-plus-jakarta), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+
+  --shadow-card: var(--shadow-card);
+  --shadow-elevated: var(--shadow-elevated);
+  --shadow-primary: var(--shadow-primary);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scrollbar-gutter: stable;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--hirely-bg);
+    color: var(--hirely-ink);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+    color: var(--hirely-ink);
+    overflow-wrap: anywhere;
+  }
+
+  p,
+  li,
+  dd,
+  blockquote {
+    overflow-wrap: anywhere;
+    word-break: normal;
+  }
+
+  ::selection {
+    background-color: rgba(37, 99, 235, 0.16);
+    color: var(--hirely-ink);
+  }
+}
+
+.hirely-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(23, 32, 51, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(23, 32, 51, 0.04) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.hirely-glass {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
