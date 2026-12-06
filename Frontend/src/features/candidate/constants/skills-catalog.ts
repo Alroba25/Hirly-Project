@@ -1,0 +1,283 @@
+export const SKILLS_CATALOG: readonly string[] = [
+  // Frontend
+  "React",
+  "React.js",
+  "React Native",
+  "Redux",
+  "Redux Toolkit",
+  "Next.js",
+  "TypeScript",
+  "JavaScript",
+  "HTML",
+  "HTML5",
+  "CSS",
+  "CSS3",
+  "Tailwind CSS",
+  "Sass",
+  "SCSS",
+  "Styled Components",
+  "Vue.js",
+  "Nuxt.js",
+  "Angular",
+  "Svelte",
+  "SvelteKit",
+  "Astro",
+  "jQuery",
+  "Bootstrap",
+  "Material UI",
+  "Chakra UI",
+  "shadcn/ui",
+  "Ant Design",
+  "Framer Motion",
+  "Three.js",
+  "WebGL",
+  "Webpack",
+  "Vite",
+  "Babel",
+  "Storybook",
+  "TanStack Query",
+  "React Query",
+  "Zustand",
+  "MobX",
+  "React Hook Form",
+  "Zod",
+  "Web Accessibility",
+  "Responsive Design",
+  "PWA",
+
+  // Backend & APIs
+  "Node.js",
+  "Express.js",
+  "NestJS",
+  "Fastify",
+  "Python",
+  "Django",
+  "FastAPI",
+  "Flask",
+  "Java",
+  "Spring Boot",
+  "Spring Security",
+  "C#",
+  ".NET",
+  "ASP.NET Core",
+  "Go",
+  "Golang",
+  "Rust",
+  "PHP",
+  "Laravel",
+  "Symfony",
+  "Ruby",
+  "Ruby on Rails",
+  "C",
+  "C++",
+  "Scala",
+  "Elixir",
+  "Phoenix",
+  "GraphQL",
+  "Apollo GraphQL",
+  "REST APIs",
+  "gRPC",
+  "WebSockets",
+  "Socket.IO",
+  "Microservices",
+  "System Design",
+  "Event-Driven Architecture",
+  "RabbitMQ",
+  "Apache Kafka",
+  "OAuth 2.0",
+  "JWT",
+  "OpenAPI / Swagger",
+
+  // Mobile
+  "Flutter",
+  "Dart",
+  "Swift",
+  "SwiftUI",
+  "Objective-C",
+  "Kotlin",
+  "Jetpack Compose",
+  "Android",
+  "iOS",
+  "Expo",
+  "Ionic",
+  "Capacitor",
+
+  // Databases & ORMs
+  "PostgreSQL",
+  "MySQL",
+  "SQLite",
+  "SQL Server",
+  "Oracle DB",
+  "MongoDB",
+  "Mongoose",
+  "Redis",
+  "Elasticsearch",
+  "Firebase",
+  "Firestore",
+  "Supabase",
+  "DynamoDB",
+  "Cassandra",
+  "Neo4j",
+  "Prisma",
+  "Drizzle ORM",
+  "TypeORM",
+  "Sequelize",
+  "SQLAlchemy",
+  "Hibernate",
+  "Entity Framework",
+
+  // DevOps, Cloud & Infrastructure
+  "Docker",
+  "Kubernetes",
+  "AWS",
+  "Amazon S3",
+  "AWS Lambda",
+  "Amazon EC2",
+  "Google Cloud",
+  "GCP",
+  "Microsoft Azure",
+  "Vercel",
+  "Netlify",
+  "Cloudflare",
+  "CI/CD",
+  "GitHub Actions",
+  "GitLab CI",
+  "Jenkins",
+  "Terraform",
+  "Ansible",
+  "Helm",
+  "Linux",
+  "Bash",
+  "Shell Scripting",
+  "Nginx",
+  "Apache",
+  "Prometheus",
+  "Grafana",
+  "Datadog",
+  "Sentry",
+
+  // AI, Machine Learning & Data
+  "Machine Learning",
+  "Deep Learning",
+  "Artificial Intelligence",
+  "Natural Language Processing",
+  "NLP",
+  "Computer Vision",
+  "LLMs",
+  "Prompt Engineering",
+  "RAG",
+  "LangChain",
+  "OpenAI API",
+  "Gemini API",
+  "PyTorch",
+  "TensorFlow",
+  "Keras",
+  "Scikit-learn",
+  "Hugging Face",
+  "Pandas",
+  "NumPy",
+  "Data Analysis",
+  "Data Science",
+  "Data Engineering",
+  "SQL",
+  "Apache Spark",
+  "Apache Airflow",
+  "dbt",
+  "Snowflake",
+  "BigQuery",
+  "Power BI",
+  "Tableau",
+  "Excel",
+  "R",
+  "MATLAB",
+
+  // Testing & QA
+  "Jest",
+  "Vitest",
+  "React Testing Library",
+  "Playwright",
+  "Cypress",
+  "Selenium",
+  "Mocha",
+  "Chai",
+  "JUnit",
+  "Pytest",
+  "Postman",
+  "Unit Testing",
+  "Integration Testing",
+  "End-to-End Testing",
+  "Test Automation",
+  "QA Engineering",
+  "Performance Testing",
+  "k6",
+
+  // Security
+  "Cybersecurity",
+  "Application Security",
+  "OWASP",
+  "Penetration Testing",
+  "Network Security",
+
+  // Product, Design & Collaboration Tools
+  "Git",
+  "GitHub",
+  "GitLab",
+  "Bitbucket",
+  "Figma",
+  "Adobe XD",
+  "UI/UX Design",
+  "Design Systems",
+  "Wireframing",
+  "Prototyping",
+  "Jira",
+  "Linear",
+  "Notion",
+  "Confluence",
+  "Agile",
+  "Scrum",
+  "Kanban",
+  "Technical Writing",
+  "Product Management",
+  "SEO",
+] as const;
+
+const DEFAULT_MAX_SUGGESTIONS = 8;
+
+/**
+ * Returns case-insensitive skill suggestions matching `query`,
+ * excluding any skills already present in `existingSkills`.
+ * Prefix (`startsWith`) matches are ranked ahead of substring (`includes`) matches.
+ */
+export function getSkillSuggestions(
+  query: string,
+  existingSkills: readonly string[],
+  limit = DEFAULT_MAX_SUGGESTIONS,
+): string[] {
+  const normalizedQuery = query.trim().toLowerCase();
+  if (!normalizedQuery) return [];
+
+  const existingKeys = new Set(
+    existingSkills.map((skill) => skill.trim().toLowerCase()),
+  );
+
+  const prefixMatches: string[] = [];
+  const substringMatches: string[] = [];
+  const seen = new Set<string>();
+
+  for (const skill of SKILLS_CATALOG) {
+    const key = skill.toLowerCase();
+    if (existingKeys.has(key) || seen.has(key)) {
+      continue;
+    }
+
+    if (key.startsWith(normalizedQuery)) {
+      seen.add(key);
+      prefixMatches.push(skill);
+    } else if (key.includes(normalizedQuery)) {
+      seen.add(key);
+      substringMatches.push(skill);
+    }
+  }
+
+  return [...prefixMatches, ...substringMatches].slice(0, limit);
+}

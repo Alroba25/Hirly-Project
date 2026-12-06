@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" fill="none">
+  <defs>
+    <linearGradient id="hirely-icon-bg" x1="8" y1="6" x2="88" y2="90" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3B82F6" />
+      <stop offset="52%" stop-color="#2563EB" />
+      <stop offset="100%" stop-color="#1D4ED8" />
+    </linearGradient>
+    <linearGradient id="hirely-icon-sheen" x1="16" y1="8" x2="72" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.24" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="hirely-swoosh-grad" x1="20" y1="74" x2="76" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.72" />
+      <stop offset="55%" stop-color="#FFFFFF" stop-opacity="1" />
+      <stop offset="100%" stop-color="#93C5FD" stop-opacity="0.95" />
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded square badge -->
+  <rect x="4" y="4" width="88" height="88" rx="22" fill="url(#hirely-icon-bg)" />
+  <rect x="4.75" y="4.75" width="86.5" height="86.5" rx="21.25" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="1.5" />
+  <path d="M26 4H70C82.15 4 92 13.85 92 26V42C69 33 43 31 4 46V26C4 13.85 13.85 4 26 4Z" fill="url(#hirely-icon-sheen)" />
+
+  <!-- Distinctive white H -->
+  <path
+    d="M28 24V63M64 24V58M28 43.5H64"
+    stroke="#FFFFFF"
+    stroke-width="8.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- Curved upward swoosh below H -->
+  <path
+    d="M22 72.5C36.5 78.5 57.5 76.2 74.5 64.5"
+    stroke="url(#hirely-swoosh-grad)"
+    stroke-width="5.2"
+    stroke-linecap="round"
+  />
+
+  <!-- 4-point sparkle top-right -->
+  <path
+    d="M75.5 14.5L77.4 20.1L83 22L77.4 23.9L75.5 29.5L73.6 23.9L68 22L73.6 20.1L75.5 14.5Z"
+    fill="#FFFFFF"
+  />
+</svg>
