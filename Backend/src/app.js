@@ -4,6 +4,7 @@ const cors = require('cors');
 const cookieParser = require('cookie-parser');
 
 const env = require('./config/env');
+const AppError = require('./utils/AppError');
 const { apiRateLimiter } = require('./middlewares/rateLimiter.middleware');
 const notFoundHandler = require('./middlewares/notFound.middleware');
 const errorHandler = require('./middlewares/error.middleware');
@@ -11,17 +12,39 @@ const routes = require('./routes');
 
 const app = express();
 
-// Trust first proxy (useful behind reverse proxies like Render, Railway, Nginx)
+// Trust first proxy (required behind reverse proxies like Render for Secure cookies & IP rate limiting)
 app.set('trust proxy', 1);
 
-// Security headers
-app.use(helmet());
+// Security headers (cross-origin resource policy allows Vercel frontend to render
+// authenticated/public company logos and Range-streamed interview videos from Render)
+app.use(
+  helmet({
+    crossOriginResourcePolicy: { policy: 'cross-origin' },
+  })
+);
 
-// CORS configuration
+// Strict CORS configuration with explicit origin validation and credential support
+const allowedOrigins = new Set(env.CORS_ORIGINS);
+
 app.use(
   cors({
-    origin: env.CORS_ORIGINS,
+    origin(requestOrigin, callback) {
+      // Allow non-browser / server-to-server requests (e.g., Render health checks)
+      if (!requestOrigin) {
+        return callback(null, true);
+      }
+
+      const normalizedOrigin = requestOrigin.trim().replace(/\/+$/, '');
+      if (allowedOrigins.has(normalizedOrigin)) {
+        return callback(null, true);
+      }
+
+      return callback(new AppError('Origin not allowed by CORS policy.', 403));
+    },
     credentials: true,
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization', 'Range'],
+    exposedHeaders: ['Content-Disposition', 'Content-Range', 'Accept-Ranges', 'Content-Length'],
   })
 );
 

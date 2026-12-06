@@ -1,5 +1,4 @@
 const mongoose = require('mongoose');
-const env = require('../config/env');
 
 const DB_STATES = {
   0: 'disconnected',
@@ -14,7 +13,6 @@ const getHealth = (req, res) => {
   res.status(200).json({
     status: 'success',
     service: 'hirely-backend',
-    environment: env.NODE_ENV,
     database: dbState,
     uptime: Math.floor(process.uptime()),
     timestamp: new Date().toISOString(),

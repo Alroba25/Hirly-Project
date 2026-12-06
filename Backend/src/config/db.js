@@ -9,9 +9,12 @@ const connectDB = async () => {
   }
 
   mongoose.set("strictQuery", true);
-  const dns = require("node:dns");
 
-  dns.setServers(["1.1.1.1", "8.8.8.8"]);
+  if (env.NODE_ENV !== "production") {
+    const dns = require("node:dns");
+    dns.setServers(["1.1.1.1", "8.8.8.8"]);
+  }
+
   const connection = await mongoose.connect(env.MONGO_URI, {
     serverSelectionTimeoutMS: 10000,
     socketTimeoutMS: 45000,

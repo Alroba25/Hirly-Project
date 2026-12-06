@@ -11,8 +11,8 @@ const startServer = async () => {
     await connectDB();
     await startScreeningWorker();
 
-    server = app.listen(env.PORT, () => {
-      console.log(`Hirely backend running in ${env.NODE_ENV} mode on port ${env.PORT}`);
+    server = app.listen(env.PORT, env.HOST, () => {
+      console.log(`Hirely backend running in ${env.NODE_ENV} mode on ${env.HOST}:${env.PORT}`);
     });
   } catch (error) {
     console.error('Failed to start server:', error.message);
